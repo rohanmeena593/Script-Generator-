@@ -81,7 +81,14 @@ export default function App() {
     setGeneratedScript('');
 
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        setError('API Key is missing. If you are on Vercel, please add GEMINI_API_KEY to your Environment Variables and redeploy.');
+        setIsGenerating(false);
+        return;
+      }
+
+      const ai = new GoogleGenAI({ apiKey });
       
       const prompt = `
 You are a world-class viral content strategist, short-form video expert, and social media growth hacker.
